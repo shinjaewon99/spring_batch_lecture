@@ -1,0 +1,19 @@
+package com.demo.spring_batch;
+
+
+import org.springframework.jdbc.core.RowMapper;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class CustomerRowMapper implements RowMapper<Customer> {
+    @Override
+    public Customer mapRow(final ResultSet rs, final int rowNum) throws SQLException {
+        return Customer.builder()
+                .id(rs.getLong("id"))
+                .firstName(rs.getString("firstname"))
+                .lastName(rs.getString("lastname"))
+                .birthdate(rs.getString("birthdate"))
+                .build();
+    }
+}
