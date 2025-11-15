@@ -29,6 +29,11 @@ dependencies {
     compileOnly 'org.projectlombok:lombok'
     runtimeOnly 'com.mysql:mysql-connector-j'
     annotationProcessor 'org.projectlombok:lombok'
+
+    // xml 파일을 읽기위한 의존성
+    implementation 'org.springframework.boot:spring-boot-starter-oxm'
+    implementation 'org.springframework:spring-oxm'
+    implementation 'com.thoughtworks.xstream:xstream:1.4.21'
 }
 
 tasks.named('test') {
