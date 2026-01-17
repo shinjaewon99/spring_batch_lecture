@@ -1,7 +1,14 @@
 spring:
   profiles:
-    active: local
-
+    active: mysql
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
 ---
 spring:
   config:
@@ -23,7 +30,7 @@ spring:
       on-profile: mysql
   datasource:
     hikari:
-      jdbc-url: jdbc:mysql://localhost:3307/springbatch?useUnicode=true&characterEncoding=utf8
+      jdbc-url: jdbc:mysql://localhost:3307/springbatch?useSSL=false&allowPublicKeyRetrieval=true
       username: root
       password: root!@#
       driver-class-name: com.mysql.jdbc.Driver
